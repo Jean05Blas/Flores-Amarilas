@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Sorpresa 🌼</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      background: #000;
+      font-family: "Segoe UI", sans-serif;
+      overflow: hidden;
+    }
+
+    /* Texto neón animado con luz que se mueve */
+    h1 {
+      font-size: 2rem;
+      text-align: center;
+      background: linear-gradient(
+        90deg,
+        #ffeb3b,
+        #ffd700,
+        #fff176,
+        #ffd700,
+        #ffeb3b
+      );
+      background-size: 300% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: neon-move 5s linear infinite;
+      text-shadow: 0 0 10px #ffeb3b, 0 0 20px #ffd700, 0 0 30px #fff176;
+    }
+
+    @keyframes neon-move {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    button {
+      margin-top: 20px;
+      padding: 12px 24px;
+      font-size: 1.2rem;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      background: #ffcc00;
+      color: #000;
+      font-weight: bold;
+      transition: transform 0.2s ease, background 0.3s;
+    }
+    button:hover {
+      background: #ffd633;
+      transform: scale(1.1);
+    }
+
+    /* Flores cayendo */
+    .flower {
+      position: absolute;
+      top: -50px;
+      font-size: 2rem;
+      animation: caer 6s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes caer {
+      0% {
+        transform: translateY(-50px) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <h1>🌟 HOLA! 🌟 <br>
+  Bienvenida 💛<br>
+  Esta es una pequeña sorpresa <br>
+  para una señorita que considero mucho 🌻 <br>
+  ¡Espero que te guste! 🌼</h1>
+
+  <button onclick="location.href='Tulipan.html'">💛 Ver tu flor amarilla 💛</button>
+
+  <script>
+    const flores = ["🌻","🌼","💛","🌞","🌻"];
+    
+    function crearFlor() {
+      const flor = document.createElement("div");
+      flor.className = "flower";
+      flor.textContent = flores[Math.floor(Math.random() * flores.length)];
+      flor.style.left = Math.random() * 100 + "vw";
+      flor.style.animationDuration = (3 + Math.random() * 5) + "s";
+      document.body.appendChild(flor);
+      setTimeout(() => flor.remove(), 8000);
+    }
+
+    setInterval(crearFlor, 400);
+  </script>
+</body>
+</html>
